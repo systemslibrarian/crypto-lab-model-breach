@@ -111,7 +111,7 @@ export function evaluateByteEquation(
 /*                  reproduces the observed keystream exactly.           */
 /*   3. Forge     — submit a ciphertext+tag built with the RECOVERED    */
 /*                  key to the decryption oracle; acceptance proves the  */
-/*                  recovered key is correct in the extended model.      */
+/*                  recovered toy key is correct for this implementation. */
 /* ------------------------------------------------------------------ */
 
 /** Recompute the first keystream block a key/nonce/AD would produce.
@@ -134,7 +134,7 @@ export async function runModelBreachAttack(
    *
    * `null` is not a disabled button: there is no oracle object to call, so
    * phase 3 cannot run at all and the function returns with `forgeConfirmed`
-   * false. That is the standard model enforced rather than described — the
+   * false. That enforces the selected toy scenario's query boundary — the
    * scenario tabs used to be prose beside an attack that ran identically
    * whichever one was selected.
    */
@@ -239,7 +239,7 @@ export async function runModelBreachAttack(
   });
 
   /* ============================================================== */
-  /* Phase 3: Forge — prove the recovered key in the extended model  */
+  /* Phase 3: Forge — test the recovered key when queries are exposed */
   /* Build a valid ciphertext+tag with the RECOVERED key and confirm */
   /* the decryption oracle accepts it. This is the threat-model      */
   /* breach: possession of the key lets us forge at will.            */
@@ -252,8 +252,7 @@ export async function runModelBreachAttack(
     // No oracle exists in this deployment, so the forgery is built and then has
     // nowhere to go. The attacker still holds the key phase 2's keystream
     // equation singled out — that test needed only an encryption query — but
-    // nothing judges the forgery. This is the standard model, and it is why the
-    // paper's result is stated in the extended one: in ePrint 2025/1203 the
+    // nothing judges the forgery. In ePrint 2025/1203 the
     // forged-tag decryption queries are how the state is recovered at all
     // ("leveraging both encryption and decryption oracles"), not a closing
     // check on an already-found key.
@@ -268,7 +267,7 @@ export async function runModelBreachAttack(
         'and the forgery goes unjudged.',
       candidatesBefore: 1, candidatesAfter: 1,
       toyComplexity: 'Toy: 0 decryption queries available',
-      fullComplexity: 'Full: standard model — no oracle',
+      fullComplexity: 'Full: no decryption-query access in this scenario',
       elapsedMs: elapsed(t3),
     });
     onProgress({
@@ -303,7 +302,7 @@ export async function runModelBreachAttack(
     description: 'Decryption oracle ACCEPTED a forgery authenticated with the recovered key' +
       (rejected.valid ? '' : ' (and rejected a random-tag forgery).'),
     candidatesBefore: 1, candidatesAfter: 1,
-    toyComplexity: 'Toy: 2 decryption queries', fullComplexity: 'Full: extended oracle model',
+    toyComplexity: 'Toy: 2 decryption queries', fullComplexity: 'Full: decryption-query access enabled',
     elapsedMs: elapsed(t3),
   });
 

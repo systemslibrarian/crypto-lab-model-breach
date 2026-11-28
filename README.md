@@ -30,9 +30,12 @@ Phuong Pham, Shuang Wu) to that first version, maintaining their claims are inta
 the original model. These are attributed claims under different models, not an adjudication of deployment safety.
 
 Implements real AESL (one AES round, zero round key, verified against the
-FIPS-197 round vector), a custom AESL-based **four-block** teaching cipher inspired by HiAE (real
-HiAE keeps sixteen 128-bit state blocks), and a live
+FIPS-197 round vector), a custom AESL-based **four-block** teaching cipher inspired by HiAE, and a live
 key-recovery attack that is **genuinely computed from oracle output**:
+
+The toy is not a reduced implementation of HiAE. Real HiAE keeps sixteen 128-bit state blocks and uses
+different initialization, message injection, output and tag rules; this demo uses four blocks, eight custom
+initialization updates, the `AESL(S0 ⊕ S2)` output predicate and a folded-state teaching tag.
 
 1. **Observe** — one encryption-oracle query leaks the toy's keystream block
    `AESL(S0 ⊕ S2)` of the target's post-init state (`ct ⊕ pt`). That is this
@@ -54,9 +57,9 @@ key-recovery attack that is **genuinely computed from oracle output**:
 The recovered toy key is checked byte-for-byte against the instance and is never
 read from oracle metadata. **The reduced keyspace is the toy** — recovering a
 full random 256-bit HiAE key is the 2^209-time / 2^130-data result of ePrint
-2025/1203, which is annotated, never executed in-browser. The AESL differential math the paper uses (Theorem 1 candidate enumeration,
-the MITM key equation) is no longer library-only: a **differential-step panel**
-runs a local DDT consistency illustration in the browser and *measures* it. Press it and the page plants an AESL input
+2025/1203, which is annotated, never executed in-browser. A **differential-step panel**
+runs one local AES S-box DDT consistency illustration in the browser and *measures* it; it does not implement
+Theorem 1 unknown-state recovery or the paper's meet-in-the-middle chain. Press it and the page plants an AESL input
 pair differing by α, reads the real output difference β = AESL(x) ⊕ AESL(x ⊕ α),
 solves each active S-box from the AES difference distribution table, and reports
 the collapse it produced — 2^32 possibilities over the four active bytes knowing
@@ -72,8 +75,7 @@ constraint: candidate keys are re-derived live and lit up **byte-by-byte** where
 they satisfy the equation, so wrong keys visibly fail on mismatched bytes and the
 recovered key satisfies all sixteen. A companion panel isolates *why the oracle
 matters* — with nothing but an intercepted ciphertext the same candidate cannot be
-ruled out, while a real decryption-oracle **accept** confirms it in the extended
-world — and a
+ruled out, while a real decryption-oracle **accept** confirms it in the toy scenario that exposes those queries — and a
 closing accept/reject contrast shows the forgery going through as the concrete
 meaning of "the contract broke." Panel A opens with a plain-language gloss of the
 four assumed terms (AEAD, nonce, nonce-respecting, decryption oracle), and its
@@ -92,10 +94,10 @@ plainly that the browser's exhaustive seed search and the paper's 2^209
 meet-in-the-middle differential attack are *different techniques* — not one method
 at two sizes — so nobody leaves thinking the real attack is just this search scaled
 up. The oracle bridge runs a real computation on **both** sides of the same
-candidate list: the standard-model side computes, for each candidate key, the
+candidate list: the ciphertext-only side computes, for each candidate key, the
 plaintext that key implies for the intercepted ciphertext, and finds every one of
 them consistent — 0 of 5 eliminated, a counted dead end rather than a spinner —
-while the extended-model side submits the same candidates as forgeries and the
+while the decryption-query side submits the same candidates as forgeries and the
 oracle eliminates four and confirms one. The state
 grid narrates itself with a per-cell caption tying each highlighted block back to
 the leak, and the threat-model gap is drawn as **log-scale magnitude bars**
@@ -141,7 +143,7 @@ abstract of [ePrint 2025/1203](https://eprint.iacr.org/2025/1203): the keystream
 block an encryption-oracle query leaks is already a predicate a candidate key
 must satisfy, and the paper's decryption-oracle queries are how the state is
 recovered at all — "leveraging both encryption and decryption oracles" — not a
-closing check on a key already found. ePrint 2025/1180 was re-read the same day from the local IACR OAI-PMH harvest of 14 November 2026 (record `oai:eprint.iacr.org:2025/1180`, datestamp 2026-06-16) and from the paper page itself: the title is *Cryptanalysis of the Authenticated Stream Cipher HiAE*, the authors are Alexander Bille and Elmar Tischhauser, and the publication info reads "A minor revision of an IACR publication in TOSC 2026" (DOI 10.46586/tosc.ak5womx4wo3r). The page had the short title "Cryptanalysis of HiAE" and called the paper an independent confirmation of the extended-oracle result; the abstract claims neither, so the title is now the full one and the entry says what the abstract says — 2^128 data, at most 2^129 time, nonce-respecting, using decryption queries. The eprint.iacr.asia mirror still shows this record as "Preprint." with no DOI and is stale on that field.
+closing check on a key already found. ePrint 2025/1180 was re-read the same day from the local IACR OAI-PMH harvest of 14 November 2026 (record `oai:eprint.iacr.org:2025/1180`, datestamp 2026-06-16) and from the paper page itself: the title is *Cryptanalysis of the Authenticated Stream Cipher HiAE*, the authors are Alexander Bille and Elmar Tischhauser, and the publication info reads "A minor revision of an IACR publication in TOSC 2026" (DOI 10.46586/tosc.ak5womx4wo3r). The page had the short title "Cryptanalysis of HiAE" and called the paper an independent confirmation of a different forged-tag-query result; the abstract claims neither, so the title is now the full one and the entry says what the abstract says — 2^128 data, at most 2^129 time, nonce-respecting, using decryption queries. The eprint.iacr.asia mirror still shows this record as "Preprint." with no DOI and is stale on that field.
 
 ## What Can Go Wrong
 
@@ -160,8 +162,8 @@ closing check on a key already found. ePrint 2025/1180 was re-read the same day 
 
 ## Real-World Usage
 
-- The same extended-oracle attack framework was applied to AEGIS first, then Rocca, now HiAE — the pattern suggests any AES-round-function-based AEAD with insufficient key mixing at initialization/finalization may share this structural property.
-- If you are designing a new AEAD, your security analysis should explicitly address the extended decryption oracle model even if you choose to exclude it from your formal claims.
+- Related analyses of AEGIS, Rocca and HiAE use explicitly stated oracle and nonce assumptions; those model details must be compared separately rather than grouped under one “extended” label.
+- If you are designing a new AEAD, state nonce rules, encryption access, decryption access and forgery restrictions independently, including any access excluded from a scoped claim.
 - HiAE is described in the individual Internet-Draft draft-pham-cfrg-hiae, not a final standard; deployment decisions should account for whether the target environment (e.g. 6G or GPU/NPU interconnect) can expose decryption oracles to adversaries capable of 2^128 queries.
 
 ## How to Run Locally

@@ -75,9 +75,8 @@ export function deriveToyKey(seed: number): Uint8Array {
 /**
  * The fixed nonce/AD the live attack uses. Nonce-respecting: the attack issues
  * exactly one encryption query per seen instance under this nonce, so no nonce
- * is ever reused across two different plaintexts — the standard-model rule is
- * honoured, which is precisely why the *extended* (decryption-oracle) model is
- * the interesting one.
+ * is ever reused across two different plaintexts. Whether the selected toy
+ * scenario also exposes decryption queries is tracked independently.
  */
 export const TOY_NONCE = new Uint8Array([
   0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x2d, 0x62, 0x72,

@@ -81,8 +81,10 @@ app.innerHTML = `
             HiAE's 256-bit claim is made <em>only</em> in this setting.</dd>
           <dt>Decryption oracle</dt>
           <dd>A service the attacker can hand a ciphertext + tag to, that answers
-            <em>valid</em> or <em>invalid</em>. Standard AEAD proofs assume the attacker
-            cannot lean on this to test unlimited forgeries — the extended model lets them.</dd>
+            <em>valid</em> or <em>invalid</em>. Nonce-respecting behavior and decryption-query
+            access are separate model axes: IND-CCA is a standard AEAD notion with restricted
+            decryption access, while the HiAE designers’ stated key-recovery claim excludes the
+            repeated forged-tag queries used by the attacks discussed here.</dd>
         </dl>
       </details>
 
@@ -122,9 +124,11 @@ STATUS:  Designers’ key-recovery claim under these conditions</pre>
         <span class="key-carry">S2</span>
         <span>S3</span>
       </div>
-      <p class="tiny">Custom four-block AESL teaching cipher \u2014 the live simulation runs on this. The keystream
-        the attack captures is <strong>A(S0 \u2295 S2)</strong>, so the red S0/S2 cells are exactly the
-        state words the observed leak constrains \u2014 that is what makes recovery possible.</p>
+      <p class="tiny">Custom four-block AESL teaching cipher \u2014 the live simulation runs on this. Unlike full HiAE,
+        it has four rather than sixteen state blocks, an eight-update custom initialization, different
+        input injection and output rules, and a custom folded-state tag. Its captured
+        <strong>A(S0 \u2295 S2)</strong> output is a candidate predicate; exhaustive recovery is feasible only
+        because the demo discloses a tiny seed domain.</p>
     </section>
 
     <!-- ============ PANEL B ============ -->
@@ -227,7 +231,7 @@ STATUS:  Designers’ key-recovery claim under these conditions</pre>
         allows those queries, and that observation is already a predicate. A decryption oracle answering
         <strong>valid / invalid</strong> is a different capability \u2014 in Hu’s attack, forged-tag decryption queries are
         how the state is recovered in the first place, and here they are what gets a forgery <em>accepted</em>. The two
-        columns below hold the oracle question and take the leak away. These bars describe Hu’s selected attack, not a generic extended-model security bound. See the separate Bille–Tischhauser comparison below.</p>
+        columns below hold the oracle question and take the leak away. These bars describe Hu’s selected attack, not a generic security bound for every model with decryption queries. See the separate Bille–Tischhauser comparison below.</p>
 
       <div class="oracle-compare">
         <div class="oc-side oc-standard">
@@ -334,8 +338,8 @@ STATUS:  Designers’ key-recovery claim under these conditions</pre>
             <ul>
               <li><strong>Meet-in-the-middle differential algebra.</strong> It never enumerates 2<sup>209</sup> keys.</li>
               <li>It solves the AESL structure with a guess-and-determine + differential technique to <em>cut</em> the work to 2<sup>209</sup>.</li>
-              <li>You can run that differential step yourself, on real AESL output, in the panel directly below.
-                What stays annotated is <em>chaining</em> it across the full 2048-bit state.</li>
+              <li>The panel below runs one local AES S-box DDT consistency calculation used as an ingredient in
+                differential analysis. It does not run Theorem 1 recovery or chain constraints across the full 2048-bit state.</li>
             </ul>
           </div>
         </div>
@@ -419,9 +423,10 @@ STATUS:  Designers’ key-recovery claim under these conditions</pre>
               The oracle rejected it — proof the accept above is meaningful, not an oracle that says yes to everything.</p>
           </div>
         </div>
-        <p class="tiny fr-note">The accept is the felt version of "2<sup>209</sup>": inside the extended model, the
-          attacker's forgery goes through. Under HiAE's stated nonce-respecting model, no such oracle exists — and the
-          this toy attack does not contradict the designers’ stated key-recovery claim.</p>
+        <p class="tiny fr-note">This accept proves only that the recovered <em>toy</em> key authenticates under this
+          custom cipher. It is not a browser-scale analogue of Hu’s 2<sup>209</sup> attack. The selected toy scenario
+          exposes decryption queries; the designers’ scoped key-recovery claim excludes the repeated forged-tag queries
+          used by the cited attacks.</p>
       </div>
 
       <aside id="disclaimer" class="disclaimer hidden"
@@ -498,7 +503,7 @@ STATUS:  Designers’ key-recovery claim under these conditions</pre>
           <h3 class="verdict-h">WHAT THE PAPER SHOWS</h3>
           <p>Hu’s attack costs approximately 2<sup>209</sup> time and 2<sup>130</sup> data in its stronger encryption/decryption-oracle model; it is computationally infeasible.</p>
           <p>The byte-decomposition technique is novel and generalizes to other AEADs.</p>
-          <p>The IETF draft should discuss extended adversary models explicitly.</p>
+          <p>The IETF draft should discuss the attack’s encryption- and decryption-oracle assumptions explicitly.</p>
         </div>
         <div>
           <h3 class="verdict-h">WHAT IT DOES NOT SHOW</h3>
@@ -704,17 +709,17 @@ dsRunBtnEl.addEventListener('click', () => {
 /* ------------------------------------------------------------------ */
 const scenarios: Record<ScenarioId, { text: string; cls: string; decryptionOracle: boolean }> = {
   a: {
-    text: 'Scenario A: 6G base station \u2014 Attacker can observe traffic but cannot submit forgeries to the decryption pipeline. Standard model applies. This attack’s decryption oracle is absent; the designers’ stated claim applies only under its assumptions. \u2713',
+    text: 'Scenario A: 6G base station \u2014 The toy attacker gets one fresh-nonce encryption query and no decryption-query access. This lacks the repeated forged-tag decryption queries required by the cited attacks; that fact alone does not establish full-scheme security. \u2713',
     cls: 'ok',
     decryptionOracle: false,
   },
   b: {
-    text: 'Scenario B: Shared API endpoint \u2014 Decryption is exposed as a service. Attacker can submit forged ciphertexts. Extended model applies. Hu’s selected attack has 2^209 time / 2^130 data; Bille–Tischhauser report a different 2^129 time / 2^128 data result in a nonce-respecting model that uses decryption queries. Neither is a practical attack. \u26A0',
+    text: 'Scenario B: Shared API endpoint \u2014 The toy attacker gets one fresh-nonce encryption query plus decryption-query access. Hu’s selected attack has 2^209 time / 2^130 data; Bille–Tischhauser report a different 2^129 time / 2^128 data result in a nonce-respecting model that uses decryption queries. Neither is a practical attack. \u26A0',
     cls: 'warn',
     decryptionOracle: true,
   },
   c: {
-    text: 'Scenario C: GPU interconnect \u2014 Point-to-point hardware link. No decryption oracle exposure. Standard model applies. This attack’s decryption oracle is absent; the designers’ stated claim applies only under its assumptions. \u2713',
+    text: 'Scenario C: GPU interconnect \u2014 The toy attacker gets one fresh-nonce encryption query and no decryption-query access. This lacks the repeated forged-tag decryption queries required by the cited attacks; that fact alone does not establish full-scheme security. \u2713',
     cls: 'ok',
     decryptionOracle: false,
   },
@@ -862,7 +867,7 @@ function paintOracleState(): void {
   const exposed = oracleExposed();
   oracleStateEl.textContent = exposed
     ? 'Scenario ' + activeScenario.toUpperCase() + ' exposes a decryption oracle, so a recovered key can be ' +
-      'confirmed by forging against it. The extended model applies.'
+      'confirmed by forging against it. Nonces remain fresh; decryption-query access is the separate capability enabled here.'
     : 'Scenario ' + activeScenario.toUpperCase() + ' exposes no decryption oracle. The attack below is handed ' +
       'none: its keystream equation still singles out the key, but the forge phase has nothing to submit to, ' +
       'so no forgery is ever judged. Switch to Scenario B to give the attacker one.';
@@ -1313,8 +1318,8 @@ runBtnEl.addEventListener('click', async () => {
     return { ct: out.ciphertext, tag: out.tag };
   };
 
-  // Under a standard-model scenario there is no oracle object at all, not a
-  // disabled one: the attack is handed null and cannot query what does not exist.
+  // In scenarios without decryption-query access there is no oracle object at
+  // all: the attack is handed null and cannot query what does not exist.
   const decOracleFn = oracleExposed()
     ? async (ct: Uint8Array, tag: Uint8Array) => {
         const out = decryptOracle(cur.key, cur.nonce, ct, cur.ad, tag);

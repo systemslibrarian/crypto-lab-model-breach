@@ -23,7 +23,7 @@ import readmeSource from '../README.md?raw';
  *    record as "Preprint." with no DOI; it is stale on that field.)
  *
  * 2025/1180 was cited by a short title it does not have, "Cryptanalysis of
- * HiAE", and described as independent confirmation of the extended-oracle
+ * HiAE", and described as independent confirmation of a forged-tag-query
  * result. Its abstract claims neither: it reports its own key recovery, and its
  * model is nonce-respecting and uses decryption queries. Both the title and the
  * two load-bearing model words are gated below.
@@ -100,7 +100,8 @@ describe('Quoted text belongs to the record it is attributed to', () => {
     // The short title is not this paper's title.
     expect(pageText).not.toContain('Cryptanalysis of HiAE');
     // The abstract does not present the work as confirming Hu's result, and its
-    // own model is nonce-respecting — not Hu's extended forged-tag oracle model.
+    // own model is nonce-respecting and uses decryption queries — it is not
+    // Hu's selected forged-tag-query setting.
     expect(pageText).not.toContain('independent confirmation');
     expect(pageText).not.toContain('under their oracle model');
   });
@@ -142,6 +143,9 @@ describe('the toy boundary is stated wherever the toy is described', () => {
 
   it('says what real HiAE keeps, next to the toy scale', () => {
     expect(readmeSource).toContain('sixteen 128-bit state blocks');
+    expect(readmeSource).toContain('different initialization, message injection, output and tag rules');
+    expect(pageText).toContain('an eight-update custom initialization');
+    expect(pageText).toContain('a custom folded-state tag');
   });
 
   it('keeps the public lesson honest about the browser computation', () => {
@@ -150,5 +154,21 @@ describe('the toy boundary is stated wherever the toy is described', () => {
     expect(pageText).toContain('does not recover an unknown AESL or HiAE state');
     expect(pageText).not.toMatch(/provably-broken scheme/i);
     expect(pageText).not.toMatch(/piece of the secret state leaks/i);
+  });
+});
+
+describe('the threat-model axes remain separate', () => {
+  it('does not relabel decryption-query access as a generic standard/extended split', () => {
+    expect(pageText).toContain('Nonce-respecting behavior and decryption-query access are separate model axes');
+    expect(pageText).toContain('one fresh-nonce encryption query and no decryption-query access');
+    expect(pageText).toContain('one fresh-nonce encryption query plus decryption-query access');
+    expect(pageText).not.toMatch(/standard model applies/i);
+    expect(pageText).not.toMatch(/extended model applies/i);
+    expect(readme).not.toMatch(/extended world/i);
+  });
+
+  it('does not present the toy accept as a scaled version of the paper attack', () => {
+    expect(pageText).toContain('not a browser-scale analogue of Hu’s 2 209 attack');
+    expect(pageText).not.toContain('felt version of');
   });
 });
