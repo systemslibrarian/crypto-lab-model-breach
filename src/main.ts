@@ -52,11 +52,11 @@ app.innerHTML = `
     <div class="cl-hero-main">
       <h1 class="cl-hero-title">Model Breach</h1>
       <p class="cl-hero-sub">Threat models as contracts · HiAE case study</p>
-      <p class="cl-hero-desc">Explore how an attack’s oracle assumptions change its claimed cost. The live toy exhibit illustrates Hu’s algebraic analysis; the research comparison separates it from Bille–Tischhauser’s stronger 2026 result.</p>
+      <p class="cl-hero-desc">The browser exhaustively searches a deliberately small key space in a custom four-block AESL teaching cipher. The research comparison describes Hu’s and Bille–Tischhauser’s analyses of full HiAE separately.</p>
     </div>
     <aside class="cl-hero-why" aria-label="Why it matters">
       <span class="cl-hero-why-label">WHY IT MATTERS</span>
-      <p class="cl-hero-why-text">A security claim is a contract with fine print: "secure" only means secure against the stated adversary. Miss the model boundary and you can deploy outside the analyzed claim while believing the headline bit-count.</p>
+      <p class="cl-hero-why-text">A security claim specifies what an adversary can observe and request. Hu’s revised result uses a stronger oracle than the one in the designers’ key-recovery claim. The result leaves that claim open within its stated model.</p>
     </aside>
   </header>
 
@@ -114,15 +114,15 @@ STATUS:  Designers’ key-recovery claim under these conditions</pre>
         (S<sub>0</sub>, S<sub>1</sub>, S<sub>13</sub>) light up in sequence so you can watch the state actually mutate.</span></p>
       <p class="state-caption" id="state-caption" role="status" aria-live="polite">Idle \u2014 the cells narrate themselves once the attack runs.</p>
 
-      <h3>Toy HiAE (4-block reduced)</h3>
+      <h3>Custom four-block AESL teaching cipher</h3>
       <div class="toy-grid"
-           aria-label="Toy HiAE (4-block reduced) state diagram">
+           aria-label="Custom four-block AESL teaching cipher state diagram">
         <span class="key-carry">S0</span>
         <span>S1</span>
         <span class="key-carry">S2</span>
         <span>S3</span>
       </div>
-      <p class="tiny">Toy HiAE (4-block reduced) \u2014 the live simulation runs on this. The keystream
+      <p class="tiny">Custom four-block AESL teaching cipher \u2014 the live simulation runs on this. The keystream
         the attack captures is <strong>A(S0 \u2295 S2)</strong>, so the red S0/S2 cells are exactly the
         state words the observed leak constrains \u2014 that is what makes recovery possible.</p>
     </section>
@@ -264,7 +264,7 @@ STATUS:  Designers’ key-recovery claim under these conditions</pre>
 
     <!-- ============ PANEL C ============ -->
     <section class="panel" id="panel-c">
-      <h2 class="panel-title">LIVE SIMULATION \u2014 TOY HIAE (4-BLOCK REDUCED)</h2>
+      <h2 class="panel-title">LIVE SIMULATION \u2014 CUSTOM FOUR-BLOCK AESL TEACHING CIPHER</h2>
 
       <!-- Always-visible micro-explainer: makes the single-query leak concrete
            BEFORE the jargon lede. Encrypt a zero block -> ct = pt XOR keystream,
