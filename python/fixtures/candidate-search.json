@@ -1,0 +1,81 @@
+{
+  "source": "FIPS 197 Appendix B (rounds 1 and 2) for AESL; every toy value computed by an independent script written from the cipher's description",
+  "computed_with": "Python 3 standard library: gen/make_fixture.py in the build's scratch folder (S-box from the GF(2^8) inverse and the affine map, MixColumns by doubling); not the lab's TypeScript and not the kit's labkit",
+  "fips197_rounds": [
+    {
+      "round": 1,
+      "start": "193de3bea0f4e22b9ac68d2ae9f84808",
+      "after_mix_columns": "046681e5e0cb199a48f8d37a2806264c"
+    },
+    {
+      "round": 2,
+      "start": "a49c7ff2689f352b6b5bea43026a5049",
+      "after_mix_columns": "584dcaf11b4b5aacdbe7caa81b6bb0e5"
+    }
+  ],
+  "nonce": "6d6f64656c2d6272656163682d6e3031",
+  "ad": "746f792d6164",
+  "keyspace": 4096,
+  "candidates": [
+    {
+      "seed": 0,
+      "key": "7c7c425d9a9a738a0bdbb30b636363637123582030b77c71f3f4d3b7797a93df",
+      "zero_block_ciphertext": "234701b529591b4d824734575fd257b3",
+      "zero_block_tag": "1aedabfa7088cf9e1aaa96e3e2b8942e"
+    },
+    {
+      "seed": 1,
+      "key": "42635d7c9a9a738a0bdbb30b63636363091f6464e16614c8e5ceffa1ac152965",
+      "zero_block_ciphertext": "20c3ab855cf081c37c53206aa816f6cf",
+      "zero_block_tag": "ef043f7a4a50844ebae3de0962e00682"
+    },
+    {
+      "seed": 255,
+      "key": "960937c29a9a738a0bdbb30b636363636aa3d8bbc4437b82d889859c8fdec18d",
+      "zero_block_ciphertext": "c6dd7cf19a93dc4a053ef7e30d9bb0c8",
+      "zero_block_tag": "a2e75f4cd819d8ad6bc5c64aa9d20f49"
+    },
+    {
+      "seed": 256,
+      "key": "7c7c425d9a9a738a0bdbb30b425d7c7ca8d09332db91b19a31816400ccad44bd",
+      "zero_block_ciphertext": "65a7879d5a2c971269a674766e20f3f1",
+      "zero_block_tag": "f52c83463d2d459482d5fe97c8eda4f2"
+    },
+    {
+      "seed": 2748,
+      "key": "707a44579a9a738a0bdbb30b6f6b67675c4b6f3a6912e941ed675eba287a648e",
+      "zero_block_ciphertext": "ea5825884049590b82855be7e76b52c2",
+      "zero_block_tag": "3354fafdbd7cb2cd00bc57dfda85a2df"
+    },
+    {
+      "seed": 4095,
+      "key": "960937c29a9a738a0bdbb30b5c497676eba021c3071de6418312455cf66f7045",
+      "zero_block_ciphertext": "918a025c41897d87bd3e9ab877f60749",
+      "zero_block_tag": "09cbcb0def9398c6d95a27382b6a672c"
+    }
+  ],
+  "message_32": {
+    "seed": 2748,
+    "plaintext": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "ciphertext": "ea59278b444c5f0c8a8c51eceb665ccd7f889a0588a24a905ad7fb543d3a97e1",
+    "tag": "44c859860854057f6ab6f78dd47781f3",
+    "tag_with_first_bit_flipped": "45c859860854057f6ab6f78dd47781f3"
+  },
+  "game": {
+    "secret_seed": 2748,
+    "secret_message": "6d6565742d6d652d61742d6d69646e74",
+    "intercepted": "873d40fc6d243c26e3f1768a8e0f3cb6",
+    "keystream_block": "ea5825884049590b82855be7e76b52c2",
+    "forgery_from_seed_4095": {
+      "ciphertext": "918a025c41897d87bd3e9ab877f60749",
+      "tag": "09cbcb0def9398c6d95a27382b6a672c",
+      "accepted": false
+    },
+    "forgery_from_seed_2748": {
+      "message": "ffffffffffffffffffffffffffffffff",
+      "ciphertext": "15a7da77bfb6a6f47d7aa4181894ad3d",
+      "tag": "3354fafdbd7cb2cd00bc57dfda85a2df",
+      "accepted": true
+    }
+  }
+}

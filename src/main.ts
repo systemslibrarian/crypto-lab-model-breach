@@ -13,6 +13,7 @@ import {
 } from './toykey';
 import { ddtCensus, runDifferentialStep, type DifferentialStepResult } from './differential';
 import { SBOX } from './aesl';
+import { mountModelBreachChallenge } from './student-challenge.ts';
 
 /** First keystream block a key would produce = ct of a zero block (ct ⊕ 0).
  *  This is exactly A(S0 ⊕ S2) after AD absorption — the block the attack observes
@@ -59,6 +60,9 @@ app.innerHTML = `
       <p class="cl-hero-why-text">A security claim specifies what an adversary can observe and request. Hu’s revised result uses a stronger oracle than the one in the designers’ key-recovery claim. The result leaves that claim open within its stated model.</p>
     </aside>
   </header>
+  <aside class="challenge-callout" aria-label="Student challenge">
+    <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+  </aside>
 
   <main class="panel-grid" id="main-content">
 
@@ -523,6 +527,8 @@ STATUS:  Designers’ key-recovery claim under these conditions</pre>
     </section>
 
   </main>
+
+  <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
 
   <footer>
     <p class="related-demos">Related demos:
@@ -1420,3 +1426,21 @@ runBtnEl.addEventListener('click', async () => {
     attackLogEl.setAttribute('aria-busy', 'false');
   }
 });
+
+/* ------------------------------------------------------------------ */
+/* Student Challenge                                                   */
+/* The page draws every exhibit synchronously above, so the panel is   */
+/* mounted once, here, and never drawn again.                          */
+/* ------------------------------------------------------------------ */
+const challengeEl = document.getElementById('challenge');
+if (challengeEl) {
+  mountModelBreachChallenge(challengeEl);
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openChallenge = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challengeEl.scrollIntoView({ block: 'start' });
+  };
+  openChallenge();
+  window.addEventListener('hashchange', openChallenge);
+}

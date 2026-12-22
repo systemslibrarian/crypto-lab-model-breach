@@ -1088,3 +1088,53 @@ footer {
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ------------------------------------------------------------------ */
+/* Student Challenge (the shared panel brings its own stylesheet)      */
+/* ------------------------------------------------------------------ */
+/* The shared stylesheet draws the callout, its link and the badges with
+   var(--accent). This lab's accent is --warn, so map it for these two places only. */
+.challenge-callout, #challenge { --accent: var(--warn); }
+.cl-hero + .challenge-callout {
+  margin: 0 0 1rem;
+  background-color: rgba(240,179,60,0.08);
+}
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--warn);
+  --student-accent-hover: var(--warn);
+  --student-accent-ink: #1a1204;
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--bg-soft);
+  --student-surface: #12203f;
+  --student-surface-2: var(--bg-soft);
+  --student-surface-3: var(--line);
+  --student-border: var(--line);
+  --student-border-strong: var(--muted);
+  --student-text: var(--text);
+  --student-text-dim: var(--paper);
+  --student-text-muted: var(--muted);
+  --student-neutral: var(--paper);
+  --student-neutral-bg: var(--bg-soft);
+  --student-ok: var(--ok);
+  --student-ok-bg: #0d2a2a;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn);
+  --student-warning-bg: #2b2516;
+  --student-alarm: var(--danger);
+  --student-alarm-bg: #2e1724;
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--font-mono);
+  --student-display: var(--font-body);
+  box-sizing: border-box;
+  margin: 0.75rem 0 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  /* The shared header is sticky; a #challenge or #share= link must land below it. */
+  scroll-margin-top: 4.5rem;
+}
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }

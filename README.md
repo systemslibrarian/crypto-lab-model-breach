@@ -70,6 +70,10 @@ annotated rather than executed is *chaining* that step across the full 2048-bit
 state, which is where 2^209 comes from — and the panel says so on the page.
 No backends, no mocks, no recordings.
 
+A **Challenge** panel at the end of the page lets students write the seed search themselves in
+Python and measure how often it wins: first with one known plaintext and no decryption oracle,
+then with a decryption oracle and no known plaintext.
+
 The browser recovery is shown as what it actually is — **exhaustive search of a disclosed tiny seed domain** using an algebraic predicate. The captured toy keystream `A(S0 ⊕ S2)` is treated as a
 constraint: candidate keys are re-derived live and lit up **byte-by-byte** where
 they satisfy the equation, so wrong keys visibly fail on mismatched bytes and the
@@ -145,6 +149,45 @@ must satisfy, and the paper's decryption-oracle queries are how the state is
 recovered at all — "leveraging both encryption and decryption oracles" — not a
 closing check on a key already found. ePrint 2025/1180 was re-read the same day from the local IACR OAI-PMH harvest of 14 November 2026 (record `oai:eprint.iacr.org:2025/1180`, datestamp 2026-06-16) and from the paper page itself: the title is *Cryptanalysis of the Authenticated Stream Cipher HiAE*, the authors are Alexander Bille and Elmar Tischhauser, and the publication info reads "A minor revision of an IACR publication in TOSC 2026" (DOI 10.46586/tosc.ak5womx4wo3r). The page had the short title "Cryptanalysis of HiAE" and called the paper an independent confirmation of a different forged-tag-query result; the abstract claims neither, so the title is now the full one and the entry says what the abstract says — 2^128 data, at most 2^129 time, nonce-respecting, using decryption queries. The eprint.iacr.asia mirror still shows this record as "Preprint." with no DOI and is stale on that field.
 
+## Challenge: Search the Toy Keyspace, With and Without the Decryption Oracle
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-model-breach/#challenge) lets
+students write and run Python in the page. It has two exercises at intermediate level, on the same
+search space: the four-block teaching cipher with a disclosed keyspace of 4,096 seeds (0 to 4,095),
+each key made by the page's own `deriveToyKey`, under the page's `TOY_NONCE` and `TOY_AD`.
+
+| Exercise | What the program receives | What it must return |
+| --- | --- | --- |
+| One known plaintext, no decryption oracle (as in Scenario A) | one encryption of a 16-byte message with the secret key (`oracle.encrypt`, once per game) | the secret seed as an `int` |
+| Decryption oracle, no known plaintext | the 16-byte ciphertext of a secret random message, without its tag, and `oracle.decrypt(pairs)`, which says for each `[ciphertext, tag]` pair whether the server accepts it | the secret seed as an `int` |
+
+In both exercises `oracle.encrypt_candidates(seeds, message)` returns the `[ciphertext, tag]` that
+the key made from each candidate seed sends for a 16-byte message. A game allows 8,192 queries:
+the `encrypt` call, each seed sent to `encrypt_candidates` and each pair sent to `decrypt` cost one
+query each, with up to 512 items in one call and up to 64 such calls. `oracle.info()` is free, up
+to 8 times. Every game draws a new secret seed and, in the second exercise, a new secret message.
+
+A game is won when the key made from the returned seed produces the same first keystream block as
+the secret key (the lab's `encryptToyHiAE` of one zero block). Only the secret seed does that.
+
+Predicted results, from the analysis: both worked solutions win every game. The first encrypts
+16 zero bytes once, so the ciphertext is the secret keystream block, and compares it with every
+candidate (at most 4,097 queries). The second makes a forgery with every candidate key and lets
+the decryption oracle accept the one made with the secret key (at most 8,192 queries). A program
+without such a test, including one that looks only at the intercepted ciphertext, wins 1 game in
+4,096: every candidate key turns that ciphertext into some plaintext, and the message is random.
+One known plaintext tests every candidate at once; one decryption query tests one. The oracle does
+not make the search space smaller. It supplies the test that the missing plaintext took away.
+An exception, a wrong return type, a broken limit or a timeout stops the run as an error and is
+never counted as a win. The result is about this toy cipher only, not about full HiAE.
+
+The rules of the game are in `src/challenge/candidate-search.ts`. Python runs in the browser with
+Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `model-breach-python-kit.zip`, which plays the same games on
+your own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
+
 ## What Can Go Wrong
 
 - **The threat model mismatch:** This attack requires both an encryption oracle
@@ -174,6 +217,28 @@ cd crypto-lab-model-breach
 npm install
 npm run dev
 ```
+
+## Build & Verify
+
+```bash
+npm test                          # the Python kit tests and the unit tests
+npm run build                     # reading check, type check and production build
+npm run test:a11y                 # browser and accessibility tests on that build
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
+```
+
+- **66 unit tests**, 9 of them for the Challenge. They include the FIPS 197 round vectors.
+- **10 tests for the Python kit**, which has its own separate Python version of the toy cipher
+  and of the game.
+- **35 browser tests**, 16 of them for the Challenge. They run real Python in the page, and they
+  check the finished panel for accessibility problems on a desktop and on two phone widths.
+- **66 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one
+  changes the production build and makes a named test fail. The measured hashes are in
+  `mutation-evidence-challenge.json`.
+
+`python/fixtures/candidate-search.json` holds the values that the page and the kit must both
+reproduce: the FIPS 197 Appendix B round values for AESL, and toy keys, keystream blocks, tags and
+one game, computed by an independent Python script, not with this lab's code.
 
 ## Related Demos
 

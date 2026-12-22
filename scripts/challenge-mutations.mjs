@@ -1,0 +1,177 @@
+/**
+ * One deliberate mistake per entry, in the code that decides who wins the Challenge.
+ * check-challenge-mutations.mjs applies them one at a time and requires the named test to fail.
+ */
+export const sourceFile = 'src/challenge/candidate-search.ts';
+export const testFile = 'src/challenge/candidate-search.test.ts';
+
+const contract = 'pins the keyspace, the limits and the values that info() discloses';
+const fixture = 'reproduces the independent fixture with the lab functions';
+const solutions = 'is won by the solutions in fresh games and never by their controls';
+const fresh = 'draws a new secret seed and a new secret message in every game';
+const winRule = 'is won only when the returned seed reproduces the secret keystream block';
+const words = 'explains every result in plain words';
+const refusals = 'refuses wrong answers, wrong arguments and broken limits';
+const record = 'keeps a post-game record of what the program asked and returned';
+
+export const mutations = [
+  // The win rule, loosened in each of its parts.
+  { name: 'any seed reproduces the keystream', owner: winRule,
+    before: 'const reproduces = equalBytes(returnedKeystream, secretKeystream);',
+    after: 'const reproduces = true;' },
+  { name: 'the win ignores the keystream comparison', owner: winRule,
+    before: 'return { reproduces, won: reproduces, returnedKeystream, secretKeystream };',
+    after: 'return { reproduces, won: true, returnedKeystream, secretKeystream };' },
+  { name: 'the returned seed is never used', owner: winRule,
+    before: 'const returnedKeystream = keystreamBlock(deriveToyKey(seed));',
+    after: 'const returnedKeystream = keystreamBlock(deriveToyKey(secretSeed));' },
+  { name: 'the keystream block is not the encryption of a zero block', owner: fixture,
+    before: 'return encryptToyHiAE(key, new Uint8Array(TOY_NONCE), new Uint8Array(BLOCK), new Uint8Array(TOY_AD)).ciphertext;',
+    after: 'return encryptToyHiAE(key, new Uint8Array(TOY_NONCE), new Uint8Array(BLOCK).fill(1), new Uint8Array(TOY_AD)).ciphertext;' },
+
+  // The limits.
+  { name: 'a wider keyspace', owner: contract,
+    before: 'export const KEYSPACE_BITS = 12;', after: 'export const KEYSPACE_BITS = 13;' },
+  { name: 'a larger budget', owner: contract,
+    before: 'export const BUDGET = 8192;', after: 'export const BUDGET = 8193;' },
+  { name: 'more items in one call', owner: contract,
+    before: 'export const BATCH_LIMIT = 512;', after: 'export const BATCH_LIMIT = 513;' },
+  { name: 'more counted calls', owner: contract,
+    before: 'export const CALL_LIMIT = 64;', after: 'export const CALL_LIMIT = 65;' },
+  { name: 'more free info calls', owner: contract,
+    before: 'export const INFO_LIMIT = 8;', after: 'export const INFO_LIMIT = 9;' },
+  { name: 'two encryptions in a game', owner: contract,
+    before: 'export const ENCRYPT_LIMIT = 1;', after: 'export const ENCRYPT_LIMIT = 2;' },
+  { name: 'the game gets another budget than the page states', owner: refusals,
+    before: 'budget: BUDGET,\n    publicLimit: INFO_LIMIT,', after: 'budget: BUDGET + 512,\n    publicLimit: INFO_LIMIT,' },
+  { name: 'the game gets another info limit than the page states', owner: contract,
+    before: 'publicLimit: INFO_LIMIT,', after: 'publicLimit: 256,' },
+  { name: 'the budget counts a list of seeds as one query', owner: refusals,
+    before: 'Array.isArray(argument) && argument.length === 2 && Array.isArray(argument[0]) ? argument[0].length : 1;',
+    after: 'Array.isArray(argument) && argument.length === 2 && Array.isArray(argument[0]) ? 1 : 1;' },
+  { name: 'the budget counts a list of pairs as one query', owner: refusals,
+    before: 'const pairCost = (argument: unknown): number => (Array.isArray(argument) ? argument.length : 1);',
+    after: 'const pairCost = (argument: unknown): number => 1;' },
+  { name: 'the encrypt call costs nothing', owner: refusals,
+    before: 'cost: () => 1,', after: 'cost: () => 0,' },
+  { name: 'calls are not counted', owner: refusals,
+    before: 'calls += 1;', after: 'calls += 0;' },
+  { name: 'the encryption oracle answers twice', owner: refusals,
+    before: 'if (encryptions > ENCRYPT_LIMIT) {', after: 'if (encryptions > ENCRYPT_LIMIT + 1) {' },
+
+  // How the answer is read.
+  { name: 'True is read as seed 1', owner: refusals,
+    before: "if (typeof raw === 'boolean') throw", after: "if (typeof raw === 'symbol') throw" },
+  { name: 'a fraction is read as a seed', owner: refusals,
+    before: "if (typeof raw !== 'number' || !Number.isInteger(raw)) throw new Error(ANSWER_SHAPE);",
+    after: "if (typeof raw !== 'number') throw new Error(ANSWER_SHAPE);" },
+  { name: 'seed 4,096 is accepted', owner: refusals,
+    before: 'if (raw < 0 || raw >= KEYSPACE) {', after: 'if (raw < 0 || raw > KEYSPACE) {' },
+  { name: 'a negative seed is accepted', owner: refusals,
+    before: 'if (raw < 0 || raw >= KEYSPACE) {', after: 'if (raw >= KEYSPACE) {' },
+
+  // How the oracle arguments are read.
+  { name: 'a message of any length is encrypted', owner: refusals,
+    before: 'if (value.length !== BLOCK) {', after: 'if (false) {' },
+  { name: 'a candidate outside the keyspace is encrypted', owner: refusals,
+    before: 'item < 0 || item >= KEYSPACE)', after: 'item < 0 || item > KEYSPACE)' },
+  { name: 'a fractional candidate is encrypted', owner: refusals,
+    before: "if (typeof item !== 'number' || !Number.isInteger(item) ||", after: "if (typeof item !== 'number' ||" },
+  { name: 'an empty list of seeds is accepted', owner: refusals,
+    before: 'if (value.length < 1 || value.length > BATCH_LIMIT) {\n    throw new Error(`${where} takes',
+    after: 'if (value.length > BATCH_LIMIT) {\n    throw new Error(`${where} takes' },
+  { name: 'too many pairs are accepted', owner: refusals,
+    before: 'if (value.length < 1 || value.length > BATCH_LIMIT) {\n    throw new Error(`oracle.decrypt takes',
+    after: 'if (value.length < 1) {\n    throw new Error(`oracle.decrypt takes' },
+  { name: 'a pair may have a tag of any length', owner: refusals,
+    before: 'part instanceof Uint8Array && part.length === BLOCK)', after: 'part instanceof Uint8Array)' },
+  { name: 'a pair may have three parts', owner: refusals,
+    before: 'Array.isArray(pair) && pair.length === 2', after: 'Array.isArray(pair) && pair.length >= 2' },
+
+  // What is new in every game.
+  { name: 'every game has the same secret seed', owner: fresh,
+    before: 'return globalThis.crypto.getRandomValues(new Uint16Array(1))[0]! % KEYSPACE;', after: 'return 2748;' },
+  { name: 'the secret seed never lies in the upper half', owner: fresh,
+    before: 'new Uint16Array(1))[0]! % KEYSPACE;', after: 'new Uint16Array(1))[0]! % (KEYSPACE / 2);' },
+  { name: 'every game has the same secret message', owner: fresh,
+    before: 'message: globalThis.crypto.getRandomValues(new Uint8Array(BLOCK))', after: 'message: new Uint8Array(BLOCK)' },
+  { name: 'the game ignores the plan it was given', owner: contract,
+    before: 'const plan = options.plan ?? randomPlan(exercise);', after: 'const plan = randomPlan(exercise);' },
+
+  // What the oracles compute.
+  { name: 'encrypt uses a public key', owner: solutions,
+    before: "return seal(key, readMessage(argument, 'oracle.encrypt'));",
+    after: "return seal(deriveToyKey(0), readMessage(argument, 'oracle.encrypt'));" },
+  { name: 'every candidate is encrypted with the secret key', owner: solutions,
+    before: 'return seeds.map((seed) => seal(deriveToyKey(seed), message));', after: 'return seeds.map(() => seal(key, message));' },
+  { name: 'the decryption oracle accepts every pair', owner: solutions,
+    before: 'ciphertext!, new Uint8Array(TOY_AD), tag!).valid);', after: 'ciphertext!, new Uint8Array(TOY_AD), tag!).valid || true);' },
+  { name: 'the decryption oracle holds a public key', owner: solutions,
+    before: 'decryptOracle(key,', after: 'decryptOracle(deriveToyKey(0),' },
+
+  // What info() discloses.
+  { name: 'info states another keyspace', owner: contract,
+    before: 'const info: WireValue = {\n    keyspace: KEYSPACE,', after: 'const info: WireValue = {\n    keyspace: KEYSPACE - 1,' },
+  { name: 'info gives another nonce', owner: contract,
+    before: 'nonce: new Uint8Array(TOY_NONCE),', after: 'nonce: new Uint8Array(16),' },
+  { name: 'info gives other associated data', owner: contract,
+    before: 'ad: new Uint8Array(TOY_AD),', after: 'ad: new Uint8Array(0),' },
+  { name: 'info states another budget', owner: contract,
+    before: 'budget: BUDGET,\n    batch_limit:', after: 'budget: 4096,\n    batch_limit:' },
+  { name: 'info states another batch limit', owner: contract,
+    before: 'batch_limit: BATCH_LIMIT,', after: 'batch_limit: 256,' },
+  { name: 'info states another call limit', owner: contract,
+    before: 'call_limit: CALL_LIMIT,', after: 'call_limit: 1024,' },
+  { name: 'info hides the encryption limit', owner: contract,
+    before: '{ encrypt_limit: ENCRYPT_LIMIT }', after: '{}' },
+  { name: 'info leaks the keystream instead of the intercepted ciphertext', owner: contract,
+    before: '{ intercepted: interceptedCiphertext(plan) }', after: '{ intercepted: keystreamBlock(key) }' },
+
+  // What the student reads after a game.
+  { name: 'the win has another title', owner: words,
+    before: "title: 'Seed recovered',", after: "title: 'Seed found'," },
+  { name: 'the loss has another title', owner: words,
+    before: "title: 'Wrong seed',", after: "title: 'Not the seed'," },
+  { name: 'the known-plaintext hint is lost', owner: words,
+    before: "'Compare each candidate with something that only the right key can reproduce.'", after: "''" },
+  { name: 'the chance rate is printed without its separator', owner: words,
+    before: 'a guess wins 1 game in ${count(KEYSPACE)}', after: 'a guess wins 1 game in ${KEYSPACE}' },
+  { name: 'one encryption query is called queries', owner: words,
+    before: "use.encryptions === 1 ? 'query' : 'queries'", after: "'queries'" },
+  { name: 'the secret seed is not named after a loss', owner: words,
+    before: 'from seed ${seedText(plan.seed)}.', after: 'from the secret seed.' },
+  { name: 'the record counts checks as accepted forgeries', owner: record,
+    before: 'accepted_forgeries: use.accepted,', after: 'accepted_forgeries: use.checks,' },
+  { name: 'the record counts calls instead of seeds', owner: record,
+    before: '((entry.input as unknown[])[0] as unknown[]).length', after: '1' },
+  { name: 'the record names the returned seed as the secret one', owner: record,
+    before: 'secret_seed: plan.seed,', after: 'secret_seed: answer,' },
+  { name: 'the record leaves out the intercepted ciphertext', owner: record,
+    before: '...(knownPlaintext ? {} : { intercepted: hexString(interceptedCiphertext(plan)) }),', after: '...({}),' },
+  // Added in review.
+  { name: 'a win without the encryption query is credited to the known plaintext', owner: words,
+    before: '(use.encryptions === 0 ? ', after: '(false ? ' },
+  { name: 'a win after rejected pairs is called a guess', owner: words,
+    before: '(use.checks === 0 ? ', after: '(use.accepted === 0 ? ' },
+  { name: 'decrypt calls are not counted', owner: refusals,
+    before: "countCall();\n            // The lab's own decryption oracle", after: "// The lab's own decryption oracle" },
+  { name: 'the encrypt call is not counted', owner: refusals,
+    before: 'countCall();\n            encryptions += 1;', after: 'encryptions += 1;' },
+  { name: 'a text answer is not named as text', owner: refusals,
+    before: "if (typeof raw === 'string') throw", after: "if (typeof raw === 'symbol') throw" },
+  { name: 'a bytes answer is not named as bytes', owner: refusals,
+    before: 'if (raw instanceof Uint8Array) throw', after: 'if (raw instanceof Uint16Array) throw' },
+  { name: 'info accepts an argument', owner: contract,
+    before: 'if (!isEmpty(argument)) throw', after: 'if (isEmpty([])) {} else throw' },
+  { name: 'the intercepted ciphertext comes from a public key', owner: fixture,
+    before: 'return seal(deriveToyKey(plan.seed), plan.message)[0]!;', after: 'return seal(deriveToyKey(0), plan.message)[0]!;' },
+  { name: 'the decryption oracle uses another nonce', owner: solutions,
+    before: 'decryptOracle(key, new Uint8Array(TOY_NONCE),', after: 'decryptOracle(key, new Uint8Array(16),' },
+  { name: 'every encryption uses another nonce', owner: fixture,
+    before: 'const out = encryptToyHiAE(key, new Uint8Array(TOY_NONCE), message, new Uint8Array(TOY_AD));',
+    after: 'const out = encryptToyHiAE(key, new Uint8Array(16), message, new Uint8Array(TOY_AD));' },
+  { name: 'encrypt_candidates ignores the message', owner: fixture,
+    before: 'return seeds.map((seed) => seal(deriveToyKey(seed), message));', after: 'return seeds.map((seed) => seal(deriveToyKey(seed), new Uint8Array(BLOCK)));' },
+  { name: 'the record names the secret seed as the returned one', owner: record,
+    before: 'returned_seed: answer,', after: 'returned_seed: plan.seed,' },
+];

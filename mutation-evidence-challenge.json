@@ -1,0 +1,406 @@
+{
+  "recordedAt": "2026-12-22T20:54:26.507Z",
+  "testFile": "src/challenge/candidate-search.test.ts",
+  "sourceSha256": "c60cb267f65ca9e61ba4985ea34870791fbcae07402739b3544d09d733cb9bb7",
+  "baselineArtifactSha256": "689884d418bc29c165d9905fa20e588d5bc8ce9d557605593bcc2da8f26bb30f",
+  "restoredArtifactSha256": "689884d418bc29c165d9905fa20e588d5bc8ce9d557605593bcc2da8f26bb30f",
+  "mutations": [
+    {
+      "name": "any seed reproduces the keystream",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "77309f24a581e4967d4ab3b190ecf817f495c9f3725d86b3e8553c160d66cfbc",
+      "failedTest": "is won only when the returned seed reproduces the secret keystream block"
+    },
+    {
+      "name": "the win ignores the keystream comparison",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "7e39f07e2f4192b68992c8802d4bd1888b9b3d21b95162811ac4c36956d14894",
+      "failedTest": "is won only when the returned seed reproduces the secret keystream block"
+    },
+    {
+      "name": "the returned seed is never used",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "1d1d740ea615b96e3a52f37da00e55b0259eb165c553fc5ef598553a76b9f98b",
+      "failedTest": "is won only when the returned seed reproduces the secret keystream block"
+    },
+    {
+      "name": "the keystream block is not the encryption of a zero block",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "f8beae3db9d76f36e0f0ae8d4cd16761b8cfa71722351899f6dbdc70c4a44c9c",
+      "failedTest": "reproduces the independent fixture with the lab functions"
+    },
+    {
+      "name": "a wider keyspace",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "c8aa1edaeb325be2e9138aa03ebf213fc850b1b3ba6078d6ac4038ac05344625",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "a larger budget",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "20f74f4c3e50b61a0341436d60301828ec1e89a603af87f247734befc36a4b97",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "more items in one call",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "91dbeba7cd28beeeea1878571c8bd9dcd68a0ffaef1a1e67743ae221f44357f0",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "more counted calls",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "45adca72d2e948864b541d5ae106700f560a932763c19106e26b013f1666d659",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "more free info calls",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "9e4bb2f41e06d0144057cc60040e0e71928c48de921342c7b4a4471ab05b2b02",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "two encryptions in a game",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "0204d655ff71867c291e669edf818cfdec9301ecabb1a42f10404bfedd150c90",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "the game gets another budget than the page states",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "d833104783f497ba46ac36566918b3d00ed9b1af5d7f56bb66015307b91f86dc",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "the game gets another info limit than the page states",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "9704bb37ff5a79f86a4d959839e14eb78a63ecfbce69e6199faded23aca948aa",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "the budget counts a list of seeds as one query",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "2cd2e7e8628e2f8130e04a9f3401748abe404b209e7c52930041f9f338e60cfa",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "the budget counts a list of pairs as one query",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "3f8c1d70924cc6f1c3bd230e8c2cc787577058d6bfc2f0fe9cc67b986e6949c8",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "the encrypt call costs nothing",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "d054e7f868a9a58b5caa4cd729922f152d89ede6f7d0142cb0aa3c41bcb007e7",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "calls are not counted",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "a0d27a08fa14ab0396d4db2e52268b5d0525070dd5d688409f16919500e19837",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "the encryption oracle answers twice",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "ec17a01b67e93e80a8e663bdd76ffcebeec45aa6980207504e9f088f3c4ec2a3",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "True is read as seed 1",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "0a4ee9ea618b39028b078faaa1956c7c915621842e68e3da4536cecc6396eb35",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "a fraction is read as a seed",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "b00087068e7a8418fc12f0c1121da3dbb15bbf0b2e6623cd3b74b56ba43bd9da",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "seed 4,096 is accepted",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "1ec13e66a6ffe69e53fa68f02deb1eb0083f04b7efe5b39b7d90e42244f1135b",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "a negative seed is accepted",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "393899735072a8600f9abd412db2b82b143445cba1284be8e593400675baf169",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "a message of any length is encrypted",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "4ae4eedcca221690ef02178e8949873524233b815f5bc01f8e53fc2d782a5f8c",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "a candidate outside the keyspace is encrypted",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "8de9193656a945629be654196e58315b90bed1bf7e0f7a01175acd6157ef8664",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "a fractional candidate is encrypted",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "c3ddd176c2b796d20e7c1c73c912d2391e4bb44a5fbf7991d479c9418a24eb82",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "an empty list of seeds is accepted",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "7dc4a9d7bce99eab15fda097b6112ec5c051f397ff47ea38531b32d85c6d206f",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "too many pairs are accepted",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "3bc9d0f3d262cdecac70ab453e2cf836a2bac0994e6fed9caf90f71e2466252e",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "a pair may have a tag of any length",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "5f092f7e9fbc683dd563535fdd29386cb106942ed751d451a62e82db2b69f488",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "a pair may have three parts",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "9794eac36530793464ba263cff606fd75edabb589ed0be40d7b5cea6b2a416ee",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "every game has the same secret seed",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "ebd461e5958905ac7dcd4fea9dbed87ff04b703296d819bf20630eb133ce3d43",
+      "failedTest": "draws a new secret seed and a new secret message in every game"
+    },
+    {
+      "name": "the secret seed never lies in the upper half",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "8f7e695c57e99a74b8ed92a0c56034127901d3e178ce059f029e711564bda8c8",
+      "failedTest": "draws a new secret seed and a new secret message in every game"
+    },
+    {
+      "name": "every game has the same secret message",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "7c4d938a441143626f6bc563b33a149d97f89c04e06753a422967da01a9c024c",
+      "failedTest": "draws a new secret seed and a new secret message in every game"
+    },
+    {
+      "name": "the game ignores the plan it was given",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "10d3a4d5907a873e61ec9768875653eb9187359a467aa517e3f3adb20e44b316",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "encrypt uses a public key",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "0039410ee0ee8e926c42736119bd4801d6395e36cc1a2656c2c6cec8fcc88d0a",
+      "failedTest": "is won by the solutions in fresh games and never by their controls"
+    },
+    {
+      "name": "every candidate is encrypted with the secret key",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "3803cc4021d29eb9d863528fe7e766be4d9af3ff54fd712a5f33707bd11ac48c",
+      "failedTest": "is won by the solutions in fresh games and never by their controls"
+    },
+    {
+      "name": "the decryption oracle accepts every pair",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "8ec8ee9ede778dab483550df7413d8cf7d65b2db603f7c5cb01c58d0b004f43e",
+      "failedTest": "is won by the solutions in fresh games and never by their controls"
+    },
+    {
+      "name": "the decryption oracle holds a public key",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "02ff143caae4da7cdc83ac17378555978022c5567b2e34f3f392223f7487cde7",
+      "failedTest": "is won by the solutions in fresh games and never by their controls"
+    },
+    {
+      "name": "info states another keyspace",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "000a07011fb65670dc5a176b2b636a4d8a6a82bd2aeeb444063ed40d8cbf0047",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info gives another nonce",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "e7d7ffa98abc86a72aa062a66c1ecf3bad579d42ae5d0d4ca5dcf420cdcbc24e",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info gives other associated data",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "453c4ad47f3593babca00a09cb94ca24bd53f984f621cda37aaf0516057f194d",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info states another budget",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "0c54b962ffe39b723a0981278ec1856135cde13cd78bc5bfc60e982837f12f59",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info states another batch limit",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "bfd3f7e54bb0635124d6cabf8eb9d9df197d71e35a02b24d90a4175bf75f54f2",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info states another call limit",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "fe50a7710a50db77fd651fe43d68b14688bb589ce413aaf9692f0a76fe7f3eae",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info hides the encryption limit",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "3ed9726080f0a763e9939a9ffef38412aeef7115132b656eb0b4320c1e3ad9cc",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info leaks the keystream instead of the intercepted ciphertext",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "6f734b329aecc5048c25a8813549b9e473519e9c651cc076af7122cb16b0e8fe",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "the win has another title",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "802d795a25a76bcf8d109155e140c68a7d4971d44d1e21d2c55ff7ef8c68e897",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the loss has another title",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "21058490367e569a5c03f16c7b11b63342e190af394945266110fdeb9b7c3932",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the known-plaintext hint is lost",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "b7085329797ad7843a34c59da9925f170ee6ae6b4ed31f66777736b5efa579d1",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the chance rate is printed without its separator",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "41b0a54cd1384f947f748d41bfb6d5234ff6ab175a30d6ca28eb4f76933e9434",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "one encryption query is called queries",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "1702691213d7c011330a3fcbb0d4d3bc161457771d2364cc7438c56866cc5cf2",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the secret seed is not named after a loss",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "aec0be17ab3ba4984beceb9e49c5b1b9f106db32e9b0b860bfe48705f057387c",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the record counts checks as accepted forgeries",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "247844d650f74dccb3ddd1141c159b0eb6fba511be1d0b4297298b1529ee2e43",
+      "failedTest": "keeps a post-game record of what the program asked and returned"
+    },
+    {
+      "name": "the record counts calls instead of seeds",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "668a1a2b2b75f1f142a65f4c00b58f8c8e1b929feaebe08abb3b156897678751",
+      "failedTest": "keeps a post-game record of what the program asked and returned"
+    },
+    {
+      "name": "the record names the returned seed as the secret one",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "9ecc4646b093abbb461af330ffc2d9e1165d361ba7c00f1fd29ffc5ae1fc2a41",
+      "failedTest": "keeps a post-game record of what the program asked and returned"
+    },
+    {
+      "name": "the record leaves out the intercepted ciphertext",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "26fa3c6fe478ff2603cb746c5c65bb53c40cec28bc9ee234368c4aef68f20ee7",
+      "failedTest": "keeps a post-game record of what the program asked and returned"
+    },
+    {
+      "name": "a win without the encryption query is credited to the known plaintext",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "00cc09bb1420b3a42647ba468d642c4b8cbe381d453a47e72052ea264f10037f",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "a win after rejected pairs is called a guess",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "c3e733b6ca5a19a31b4e885136d88934c4aa65bc42ca298add838548fa417406",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "decrypt calls are not counted",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "8a06c40fabba7f8882ada0d170eb92d1636ea1fbe69b398392c6ae800f2af407",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "the encrypt call is not counted",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "1ad0240d7ce868553d37a080ff0cd36602c5e653780df33ba25a959b38185b9b",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "a text answer is not named as text",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "ecfff30ea16356d521cc42840c48d62fd31e439084ffaa8261a5cb9bce127fdd",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "a bytes answer is not named as bytes",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "187e1e5c29fbe680a128f2c9329d53e1029ce2a692dcbeea09dd93f57419ea7e",
+      "failedTest": "refuses wrong answers, wrong arguments and broken limits"
+    },
+    {
+      "name": "info accepts an argument",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "5ce1c62eb053ff51709285efd57b31d91685c3ef5172307ff0a10475c67c1a8b",
+      "failedTest": "pins the keyspace, the limits and the values that info() discloses"
+    },
+    {
+      "name": "the intercepted ciphertext comes from a public key",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "ba32496de37d252ef64f32b7e66aa1c519408f2bf18e8bcd923afb2093616c29",
+      "failedTest": "reproduces the independent fixture with the lab functions"
+    },
+    {
+      "name": "the decryption oracle uses another nonce",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "c3f66defb9c0e5cb2cbcc095ac530c3c2e3c3871cb58c8fe3cf8e5ca25c7fc58",
+      "failedTest": "is won by the solutions in fresh games and never by their controls"
+    },
+    {
+      "name": "every encryption uses another nonce",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "856904f2aab2bcae790d9086d8475d92ad8eead5fe970b9848c59dac3c962b5e",
+      "failedTest": "reproduces the independent fixture with the lab functions"
+    },
+    {
+      "name": "encrypt_candidates ignores the message",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "b8a74c6c27589d04ecb2a8971dc92cb54d0c338af0ef563c0482de58d5335433",
+      "failedTest": "reproduces the independent fixture with the lab functions"
+    },
+    {
+      "name": "the record names the secret seed as the returned one",
+      "file": "src/challenge/candidate-search.ts",
+      "artifactSha256": "ba507cc245c3dfd91581094967fc6bef89ef745a9b815e206e5c4e65e53e8129",
+      "failedTest": "keeps a post-game record of what the program asked and returned"
+    }
+  ],
+  "allKilled": true
+}
