@@ -17,6 +17,88 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
       "note": "Catalog year is 2001; the DOI and official source identify the 2023 update. The catalog was not edited."
+    },
+    {
+      "doi": "10.1145/586110.586125",
+      "title": "Authenticated-encryption with associated-data",
+      "authors": [
+        "Phillip Rogaway"
+      ],
+      "year": 2002,
+      "venue": "Proceedings of the 9th ACM Conference on Computer and Communications Security (CCS 2002)",
+      "pages": "98-107",
+      "catalogId": "CL10376",
+      "citation": "Phillip Rogaway. Authenticated-Encryption with Associated-Data. Proceedings of the 9th ACM Conference on Computer and Communications Security (CCS 2002), ACM, 2002, pp. 98-107.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/586110.586125"
+    },
+    {
+      "doi": "10.46586/tosc.ak5womx4wo3r",
+      "title": "Cryptanalysis of the Authenticated Stream Cipher HiAE",
+      "authors": [
+        "Alexander Bille",
+        "Elmar Tischhauser"
+      ],
+      "year": 2026,
+      "venue": "IACR Transactions on Symmetric Cryptology 2026(2)",
+      "catalogId": "CL2258",
+      "citation": "Alexander Bille, Elmar Tischhauser. Cryptanalysis of the Authenticated Stream Cipher HiAE. IACR Transactions on Symmetric Cryptology 2026(2), 2026.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.ak5womx4wo3r"
+    },
+    {
+      "doi": "10.46586/tosc.v2022.i3.123-151",
+      "title": "Cryptanalysis of Rocca and Feasibility of Its Security Claim",
+      "authors": [
+        "Akinori Hosoyamada",
+        "Akiko Inoue",
+        "Ryoma Ito",
+        "Tetsu Iwata",
+        "Kazuhiko Minematsu",
+        "Ferdinand Sibleyras",
+        "Yosuke Todo"
+      ],
+      "year": 2022,
+      "venue": "IACR Transactions on Symmetric Cryptology 2022(3)",
+      "pages": "123-151",
+      "catalogId": "CL12119",
+      "citation": "Akinori Hosoyamada, Akiko Inoue, Ryoma Ito, Tetsu Iwata, Kazuhiko Minematsu, Ferdinand Sibleyras, Yosuke Todo. Cryptanalysis of Rocca and Feasibility of Its Security Claim. IACR Transactions on Symmetric Cryptology 2022(3), 2022, pp. 123-151.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2022.i3.123-151"
+    },
+    {
+      "doi": "10.1109/c-m.1977.217750",
+      "title": "Exhaustive Cryptanalysis of the NBS Data Encryption Standard",
+      "authors": [
+        "Whitfield Diffie",
+        "Martin E. Hellman"
+      ],
+      "year": 1977,
+      "venue": "Computer 10(6)",
+      "pages": "74-84",
+      "catalogId": "CL18214",
+      "citation": "Whitfield Diffie, Martin E. Hellman. Exhaustive Cryptanalysis of the NBS Data Encryption Standard. Computer 10(6), IEEE, 1977, pp. 74-84.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/c-m.1977.217750",
+      "catalogYearAtCheck": 1960,
+      "editionNote": "The catalog gives 1960 and the title prefix \"Special Feature\", a section label that OpenAlex also carries; OpenAlex dates the article 1977-06-01, in Computer volume 10, issue 6. DOI, title and first author match. The catalog was not edited."
+    },
+    {
+      "doi": "10.1007/3-540-38424-3_1",
+      "title": "Differential Cryptanalysis of DES-like Cryptosystems",
+      "authors": [
+        "Eli Biham",
+        "Adi Shamir"
+      ],
+      "year": 1991,
+      "venue": "Advances in Cryptology - CRYPTO '90",
+      "pages": "2-21",
+      "catalogId": "CL13906",
+      "citation": "Eli Biham, Adi Shamir. Differential Cryptanalysis of DES-like Cryptosystems. Advances in Cryptology - CRYPTO '90, Springer, 1991, pp. 2-21.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-38424-3_1",
+      "catalogYearAtCheck": 2007,
+      "editionNote": "The catalog and OpenAlex both give 2007 (2007-12-03), the date of the online edition; the citation gives 1991, the year the CRYPTO '90 proceedings were printed. DOI, title and first author match."
     }
   ]
 }

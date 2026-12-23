@@ -1,0 +1,7 @@
+[
+  { "id": "nonce-guard", "title": "Nonce Guard" },
+  { "id": "aes-modes", "title": "AES Modes" },
+  { "id": "ascon", "title": "Ascon" },
+  { "id": "aegis-gate", "title": "AEGIS Gate" },
+  { "id": "protocol-compose", "title": "Protocol Compose" }
+]

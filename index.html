@@ -153,13 +153,32 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Definition of AEAD.</strong> Phillip Rogaway. Authenticated-Encryption with Associated-Data. Proceedings of the 9th ACM Conference on Computer and Communications Security (CCS 2002), ACM, 2002, pp. 98-107. <a href="https://doi.org/10.1145/586110.586125" target="_blank" rel="noopener noreferrer">doi:10.1145/586110.586125</a>. Gives authenticated encryption with associated data its definition and its name and studies nonce-based ways to build it: the first of the four terms glossed in The Security Contract, and the kind of scheme HiAE is.</li>
+      <li><strong>Key recovery on HiAE with decryption queries.</strong> Alexander Bille, Elmar Tischhauser. Cryptanalysis of the Authenticated Stream Cipher HiAE. IACR Transactions on Symmetric Cryptology 2026(2), 2026. <a href="https://doi.org/10.46586/tosc.ak5womx4wo3r" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.ak5womx4wo3r</a>. Recovers the full 256-bit HiAE key with 2^128 data and at most 2^129 time in a nonce-respecting model with decryption queries (the designers&#39; key-recovery claim excludes repeated tag guessing), and adds key recovery under nonce misuse and released unverified plaintext; this is the Bille–Tischhauser row of The Threat Model Map, and its decryption-query model is the one the Challenge&#39;s second exercise uses on the toy cipher.</li>
+      <li><strong>Decryption-oracle key recovery on Rocca.</strong> Akinori Hosoyamada, Akiko Inoue, Ryoma Ito, Tetsu Iwata, Kazuhiko Minematsu, Ferdinand Sibleyras, Yosuke Todo. Cryptanalysis of Rocca and Feasibility of Its Security Claim. IACR Transactions on Symmetric Cryptology 2022(3), 2022, pp. 123-151. <a href="https://doi.org/10.46586/tosc.v2022.i3.123-151" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2022.i3.123-151</a>. Recovers the full 256-bit key of Rocca, an AEAD scheme for beyond-5G/6G systems, with about 2^128 data and time from encryption and decryption oracles under unique nonces, and asks whether such a security claim can be met at all; the Bille–Tischhauser abstract names this attack as the closest to its own model, and The Threat Model Map draws the same gap between a key-recovery claim and decryption queries for HiAE.</li>
       <li><strong>AES component.</strong> National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. The defining AES construction specification for the component named in the lab.</li>
+      <li><strong>Exhaustive key search.</strong> Whitfield Diffie, Martin E. Hellman. Exhaustive Cryptanalysis of the NBS Data Encryption Standard. Computer 10(6), IEEE, 1977, pp. 74-84. <a href="https://doi.org/10.1109/c-m.1977.217750" target="_blank" rel="noopener noreferrer">doi:10.1109/c-m.1977.217750</a>. The classic study of breaking DES by trying every key; the live simulation and the first Challenge exercise run the same kind of search, over a disclosed toy keyspace of at most 2^16 seeds, which is why they finish in a browser.</li>
+      <li><strong>Differential cryptanalysis.</strong> Eli Biham, Adi Shamir. Differential Cryptanalysis of DES-like Cryptosystems. Advances in Cryptology - CRYPTO &#39;90, Springer, 1991, pp. 2-21. <a href="https://doi.org/10.1007/3-540-38424-3_1" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-38424-3_1</a>. Differential cryptanalysis of DES-like ciphers, the family of techniques behind the differential-consistency check in the live simulation, which uses the AES S-box difference distribution table to narrow the inputs of four active bytes of one AESL step.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">Nonce Guard</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ascon/">Ascon</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-aegis-gate/">AEGIS Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-protocol-compose/">Protocol Compose</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <script type="module" src="/src/main.ts"></script>
   </body>

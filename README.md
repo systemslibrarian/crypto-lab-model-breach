@@ -240,14 +240,6 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
 reproduce: the FIPS 197 Appendix B round values for AESL, and toy keys, keystream blocks, tags and
 one game, computed by an independent Python script, not with this lab's code.
 
-## Related Demos
-
-- [crypto-lab-nonce-guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) — how AEAD guarantees collapse outside their nonce assumptions.
-- [crypto-lab-aes-modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) — AES modes and authenticated encryption fundamentals.
-- [crypto-lab-ascon](https://systemslibrarian.github.io/crypto-lab-ascon/) — a standardized lightweight AEAD for comparison.
-- [crypto-lab-aegis-gate](https://systemslibrarian.github.io/crypto-lab-aegis-gate/) — AEGIS, the AES-round-function AEAD this attack family first targeted.
-- [crypto-lab-protocol-compose](https://systemslibrarian.github.io/crypto-lab-protocol-compose/) — how composition and threat-model choices break real protocols.
-
 ## Stack
 
 Vite + TypeScript strict + vanilla CSS. GitHub Pages. No backends.
@@ -267,8 +259,27 @@ supplies randomness only (the secret toy seed and forgery-probe tags).
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Definition of AEAD.** Phillip Rogaway. Authenticated-Encryption with Associated-Data. Proceedings of the 9th ACM Conference on Computer and Communications Security (CCS 2002), ACM, 2002, pp. 98-107. [doi:10.1145/586110.586125](https://doi.org/10.1145/586110.586125). Gives authenticated encryption with associated data its definition and its name and studies nonce-based ways to build it: the first of the four terms glossed in The Security Contract, and the kind of scheme HiAE is.
+- **Key recovery on HiAE with decryption queries.** Alexander Bille, Elmar Tischhauser. Cryptanalysis of the Authenticated Stream Cipher HiAE. IACR Transactions on Symmetric Cryptology 2026(2), 2026. [doi:10.46586/tosc.ak5womx4wo3r](https://doi.org/10.46586/tosc.ak5womx4wo3r). Recovers the full 256-bit HiAE key with 2^128 data and at most 2^129 time in a nonce-respecting model with decryption queries (the designers' key-recovery claim excludes repeated tag guessing), and adds key recovery under nonce misuse and released unverified plaintext; this is the Bille–Tischhauser row of The Threat Model Map, and its decryption-query model is the one the Challenge's second exercise uses on the toy cipher.
+- **Decryption-oracle key recovery on Rocca.** Akinori Hosoyamada, Akiko Inoue, Ryoma Ito, Tetsu Iwata, Kazuhiko Minematsu, Ferdinand Sibleyras, Yosuke Todo. Cryptanalysis of Rocca and Feasibility of Its Security Claim. IACR Transactions on Symmetric Cryptology 2022(3), 2022, pp. 123-151. [doi:10.46586/tosc.v2022.i3.123-151](https://doi.org/10.46586/tosc.v2022.i3.123-151). Recovers the full 256-bit key of Rocca, an AEAD scheme for beyond-5G/6G systems, with about 2^128 data and time from encryption and decryption oracles under unique nonces, and asks whether such a security claim can be met at all; the Bille–Tischhauser abstract names this attack as the closest to its own model, and The Threat Model Map draws the same gap between a key-recovery claim and decryption queries for HiAE.
 - **AES component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The defining AES construction specification for the component named in the lab.
+- **Exhaustive key search.** Whitfield Diffie, Martin E. Hellman. Exhaustive Cryptanalysis of the NBS Data Encryption Standard. Computer 10(6), IEEE, 1977, pp. 74-84. [doi:10.1109/c-m.1977.217750](https://doi.org/10.1109/c-m.1977.217750). The classic study of breaking DES by trying every key; the live simulation and the first Challenge exercise run the same kind of search, over a disclosed toy keyspace of at most 2^16 seeds, which is why they finish in a browser.
+- **Differential cryptanalysis.** Eli Biham, Adi Shamir. Differential Cryptanalysis of DES-like Cryptosystems. Advances in Cryptology - CRYPTO '90, Springer, 1991, pp. 2-21. [doi:10.1007/3-540-38424-3_1](https://doi.org/10.1007/3-540-38424-3_1). Differential cryptanalysis of DES-like ciphers, the family of techniques behind the differential-consistency check in the live simulation, which uses the AES S-box difference distribution table to narrow the inputs of four active bytes of one AESL step.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+- [Ascon](https://systemslibrarian.github.io/crypto-lab-ascon/)
+- [AEGIS Gate](https://systemslibrarian.github.io/crypto-lab-aegis-gate/)
+- [Protocol Compose](https://systemslibrarian.github.io/crypto-lab-protocol-compose/)
+
+<!-- END GENERATED RELATED DEMOS -->
