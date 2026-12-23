@@ -63,6 +63,16 @@ app.innerHTML = `
   <aside class="challenge-callout" aria-label="Student challenge">
     <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
   </aside>
+  <nav class="exhibit-strip" aria-label="Exhibits">
+    <ol role="list">
+      <li><a class="exhibit-strip-item" href="#panel-a"><span class="exhibit-strip-num" aria-hidden="true">01</span> The Security Contract</a></li>
+      <li><a class="exhibit-strip-item" href="#panel-b"><span class="exhibit-strip-num" aria-hidden="true">02</span> The Threat Model Map</a></li>
+      <li><a class="exhibit-strip-item" href="#panel-oracle"><span class="exhibit-strip-num" aria-hidden="true">03</span> Why the Oracle Changes Everything</a></li>
+      <li><a class="exhibit-strip-item" href="#panel-c"><span class="exhibit-strip-num" aria-hidden="true">04</span> Live Simulation</a></li>
+      <li><a class="exhibit-strip-item" href="#panel-d"><span class="exhibit-strip-num" aria-hidden="true">05</span> The Academic Record</a></li>
+      <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+    </ol>
+  </nav>
 
   <main class="panel-grid" id="main-content">
 
@@ -526,21 +536,10 @@ STATUS:  Designers’ key-recovery claim under these conditions</pre>
       </blockquote>
     </section>
 
+    <!-- The Challenge is the last exhibit and spans the grid, so it marks the page's full column. -->
+    <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+
   </main>
-
-  <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
-
-  <footer>
-    <p class="related-demos">Related demos:
-      <a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/" target="_blank" rel="noreferrer">crypto-lab-nonce-guard</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/" target="_blank" rel="noreferrer">crypto-lab-aes-modes</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-ascon/" target="_blank" rel="noreferrer">crypto-lab-ascon</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-aegis-gate/" target="_blank" rel="noreferrer">crypto-lab-aegis-gate</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-protocol-compose/" target="_blank" rel="noreferrer">crypto-lab-protocol-compose</a>
-    </p>
-    <p>\u201CWhether therefore ye eat, or drink, or whatsoever ye do,
-    do all to the glory of God.\u201D \u2014 1 Corinthians 10:31</p>
-  </footer>
 `;
 
 /* ------------------------------------------------------------------ */
@@ -1444,3 +1443,41 @@ if (challengeEl) {
   openChallenge();
   window.addEventListener('hashchange', openChallenge);
 }
+
+/* ------------------------------------------------------------------ */
+/* Exhibit strip                                                       */
+/* A link to every exhibit and the Challenge. The panels did not exist */
+/* when the browser read a link such as #panel-c, so go to the panel   */
+/* now; and mark the link of the part being read.                      */
+/* ------------------------------------------------------------------ */
+const stripLinks = [...document.querySelectorAll<HTMLAnchorElement>('nav.exhibit-strip a.exhibit-strip-item')];
+const stripTargets = stripLinks.map((link) => document.getElementById(link.hash.slice(1)));
+const linkedPanel = stripTargets.find((target) => target && target !== challengeEl && `#${target.id}` === location.hash);
+linkedPanel?.scrollIntoView({ block: 'start' });
+const markCurrentExhibit = (): void => {
+  // A part is current from the moment its top reaches the line just under the sticky top bar. Above the first
+  // exhibit, where the strip itself is in view, the mark stays on the part that was read last. On a wide screen two
+  // panels share a row and a top: the one the address names wins, otherwise the first of the row.
+  let current = -1;
+  let currentTop = -Infinity;
+  stripTargets.forEach((target, i) => {
+    if (!target) return;
+    const top = target.getBoundingClientRect().top;
+    if (top > 100) return;
+    const sameRow = Math.abs(top - currentTop) <= 1;
+    if (!sameRow && top > currentTop) {
+      current = i;
+      currentTop = top;
+    } else if (sameRow && `#${target.id}` === location.hash) {
+      current = i;
+    }
+  });
+  if (current < 0) return;
+  stripLinks.forEach((link, i) => {
+    if (i === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+};
+markCurrentExhibit();
+window.addEventListener('scroll', markCurrentExhibit, { passive: true });
+window.addEventListener('hashchange', markCurrentExhibit);
