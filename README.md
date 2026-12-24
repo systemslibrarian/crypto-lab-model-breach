@@ -228,7 +228,7 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
 ```
 
 - **66 unit tests**, 9 of them for the Challenge. They include the FIPS 197 round vectors.
-- **10 tests for the Python kit**, which has its own separate Python version of the toy cipher
+- **17 tests for the Python kit**, which has its own separate Python version of the toy cipher
   and of the game.
 - **35 browser tests**, 16 of them for the Challenge. They run real Python in the page, and they
   check the finished panel for accessibility problems on a desktop and on two phone widths.
