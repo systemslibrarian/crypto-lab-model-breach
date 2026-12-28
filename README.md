@@ -119,7 +119,7 @@ the leak, and the threat-model gap is drawn as **log-scale magnitude bars**
 
 **[systemslibrarian.github.io/crypto-lab-model-breach](https://systemslibrarian.github.io/crypto-lab-model-breach/)**
 
-The demo implements real AESL (one AES round with a zero round key) inside a custom AESL-based four-block teaching cipher inspired by HiAE — not a structural implementation of HiAE, which keeps sixteen 128-bit state blocks. It exhaustively searches a disclosed reduced seed domain for the toy key whose keystream matches the known-plaintext observation, then asks a toy decryption oracle to accept a forgery. This does not reproduce the Hu or Bille–Tischhauser attacks and does not adjudicate HiAE's full-scheme claim.
+The demo implements real AESL (one AES round with a zero round key) inside a custom AESL-based four-block teaching cipher inspired by HiAE — not a structural implementation of HiAE, which keeps sixteen 128-bit state blocks. It exhaustively searches a disclosed reduced seed domain for the toy key whose keystream matches the known-plaintext observation. In Scenario B it then asks a toy decryption oracle to accept a forgery; Scenarios A and C expose no such oracle. This does not reproduce the Hu or Bille–Tischhauser attacks and does not adjudicate HiAE's full-scheme claim.
 
 ## Research update — 1 November 2026
 

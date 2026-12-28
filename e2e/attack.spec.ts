@@ -138,6 +138,12 @@ test('a deployment with no decryption oracle blocks the forge phase and says so'
   await expect(log).not.toContainText('ACCEPTED');
   await expect(page.locator('#forge-result')).toBeHidden();
   await expect(page.locator('#run-table-body tr').first()).toContainText('no oracle to ask');
+  // The summary under the log is about this run: 2^8 seeds, and no forgery.
+  const summary = page.locator('#disclaimer');
+  await expect(summary).toBeVisible();
+  await expect(page.locator('#ran-width')).toHaveText('8');
+  await expect(summary).toContainText('no forgery was submitted or confirmed');
+  await expect(summary).not.toContainText('accepted a forgery');
 
   // The same instance under a deployment that does expose one reaches the
   // confirmed forgery. Same code, same seed, different threat model.
@@ -152,6 +158,8 @@ test('a deployment with no decryption oracle blocks the forge phase and says so'
   await expect(log).toContainText('Decryption oracle ACCEPTED');
   await expect(log).not.toContainText('BLOCKED');
   await expect(page.locator('#forge-result')).toBeVisible();
+  await expect(summary).toContainText('the decryption oracle accepted a forgery signed with it');
+  await expect(summary).not.toContainText('no forgery was submitted');
 
   // Scenario C is the other standard-model deployment and behaves like A.
   await page.locator('[data-scenario="c"]').click();
@@ -160,6 +168,8 @@ test('a deployment with no decryption oracle blocks the forge phase and says so'
   await runAttack(page);
   await expect(log).toContainText('BLOCKED');
   await expect(page.locator('#forge-result')).toBeHidden();
+  await expect(summary).toContainText('no forgery was submitted or confirmed');
+  await expect(summary).not.toContainText('accepted a forgery');
 });
 
 test('the standard-model side eliminates nothing, and it is a count rather than a caption', async ({

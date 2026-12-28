@@ -446,12 +446,11 @@ STATUS:  Designers’ key-recovery claim under these conditions</pre>
       <aside id="disclaimer" class="disclaimer hidden"
              aria-label="Threat model reminder">
         <strong>\u26A0 WHAT JUST RAN \u2014 AND WHAT DID NOT</strong>
-        <p>The recovered key above is <strong>genuinely computed</strong>: the
-           attack observed the encryption oracle\u2019s keystream, then searched the
-           <em>disclosed reduced toy keyspace</em> (2<sup>${TOY_SEED_BITS}</sup>
-           seeds) for the one key that reproduces it, and confirmed it by getting
-           the <strong>decryption oracle to accept a forgery</strong> signed with
-           that key. No ground-truth key was read.</p>
+        <p>The recovered key above is <strong>genuinely computed</strong>. The
+           attack observed one encryption, then searched the <em>disclosed toy
+           keyspace</em> (2<sup id="ran-width">${TOY_SEED_BITS}</sup> seeds) for the
+           one key that reproduces it. The attack never read the real key.</p>
+        <p id="ran-forgery"></p>
         <p>The reduced keyspace is the toy. Recovering a full random 256-bit HiAE
            key is the 2<sup>209</sup>-time / 2<sup>130</sup>-data result of ePrint
            2025/1203 \u2014 that is annotated, never executed in-browser.</p>
@@ -1414,6 +1413,11 @@ runBtnEl.addEventListener('click', async () => {
     });
 
     if (result.forgeConfirmed) forgeResultEl.classList.remove('hidden');
+    // The summary describes this run: its keyspace, and whether an oracle existed.
+    $('ran-width').textContent = Math.log2(result.seedSpace).toFixed(0);
+    $('ran-forgery').textContent = result.forgeConfirmed
+      ? 'It then confirmed the key: the decryption oracle accepted a forgery signed with it.'
+      : 'This deployment exposes no decryption oracle, so no forgery was submitted or confirmed.';
     disclaimerEl.classList.remove('hidden');
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
